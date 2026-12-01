@@ -77,23 +77,31 @@ class Person:
 
 class Student:
 
+    _valid_courses = ["Computing Systems & Operations", "Cybersecurity"]
+    _student_count = 0
+
     def __init__(
             self,
             name,
             dob,
-            _valid_courses: list,
-            _student_count: int,
-            _student_num: int,
-            _student_course = "N/A",
+            _student_course = None,
             _student_course_year = 1
     ):
         self.name = name
         self.dob = dob
-        self._valid_courses = _valid_courses
-        self._student_count = _student_count
+        self._student_course = _student_course
+        self._student_course_year = _student_course_year
 
         #default values set to the first course in the valid courses list (for the course name)
-        self._student_course = self._valid_courses[0]
+        if _student_course == None:
+            self._student_course = Student._valid_courses[0]
+        if self._student_course not in Student._valid_courses:
+            raise ValueError("Your course is not valid.")
+
+        Student._student_count += 1
+        self.__student_num = Student._student_count #and must not be changed after creation.
+
+
 
 
 
