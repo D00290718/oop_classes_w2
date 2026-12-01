@@ -101,6 +101,9 @@ class Student:
         Student._student_count += 1
         self.__student_num = Student._student_count #and must not be changed after creation.
 
+    @staticmethod
+    def get_valid_courses(self):
+        return self._valid_courses
 
 
 
