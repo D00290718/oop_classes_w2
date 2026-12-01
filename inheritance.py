@@ -105,6 +105,13 @@ class Student:
     def get_valid_courses(self):
         return self._valid_courses
 
+    @classmethod
+    def add_course(self, course_name):
+        if course_name in Student._valid_courses:
+            return False
+        Student._valid_courses.append(course_name)
+        return True
+
 
 
 
